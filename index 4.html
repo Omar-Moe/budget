@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mobility Group demo – rental and fleet enquiries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#00205b;--navy2:#0b3a8f;--or:#ed5505;--or2:#f78f1e;--bg:#f4f6fb;--ink:#0f1b33;--mut:#5b6780;--line:#e2e7f0;--sh:0 1px 2px rgba(0,32,91,.06),0 10px 30px rgba(0,32,91,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.demo{background:#fff4e2;color:#7a4a00;border-bottom:1px solid #f6ddb0;font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:62px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--navy);text-decoration:none}
+.mark i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--or),var(--or2));display:grid;place-items:center;color:#fff}
+.mark i svg{width:24px;height:16px}
+.mark small{font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:#fff4e2;color:#7a4a00;border-radius:6px;padding:2px 6px}
+nav .links{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:14px;color:var(--mut)}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:.15s}
+.btn.p{background:var(--or);color:#fff;box-shadow:0 6px 16px rgba(237,85,5,.3)}.btn.p:hover{background:#d44b03;transform:translateY(-1px)}
+.btn.s{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}.btn.s:hover{background:rgba(255,255,255,.2)}
+.hero{position:relative;background:linear-gradient(120deg,#00163f,var(--navy) 50%,var(--navy2));color:#fff;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-8%;top:0;bottom:0;width:52%;background:linear-gradient(100deg,var(--or),var(--or2));clip-path:polygon(42% 100%,100% 8%,100% 100%)}
+.hero:after{content:"";position:absolute;right:-8%;top:0;bottom:0;width:52%;background:rgba(255,255,255,.12);clip-path:polygon(34% 100%,100% 0,100% 8%,42% 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:84px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;max-width:680px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--or2)}
+.hero p{font-size:18px;color:#cdd7f0;max-width:560px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:36px;margin-top:44px;flex-wrap:wrap}
+.stats b{display:block;font-size:26px;font-weight:800}.stats span{font-size:13px;color:#cdd7f0}
+section{padding:68px 0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.01em;margin:6px 0 10px;font-weight:800}
+.lead{color:var(--mut);max-width:640px;margin:0 0 32px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.aud{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:28px;border-top:5px solid var(--c);display:flex;flex-direction:column}
+.aud h3{margin:0 0 6px;font-size:21px}.aud p{color:var(--mut);margin:0 0 14px}
+.aud ul{margin:0 0 22px;padding:0;list-style:none}.aud li{padding:6px 0 6px 28px;position:relative;font-weight:500}
+.aud li:before{content:"";position:absolute;left:0;top:11px;width:16px;height:9px;border-left:3px solid var(--c);border-bottom:3px solid var(--c);transform:rotate(-45deg) scale(.7)}
+.aud .btn{margin-top:auto;align-self:flex-start;background:var(--c);color:#fff}
+.fleet{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.vc{background:#fff;border:2px solid transparent;border-radius:16px;box-shadow:var(--sh);padding:18px 14px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.vc:hover{transform:translateY(-3px);border-color:var(--navy)}
+.vc svg{width:84px;height:56px;color:var(--navy)}
+.vc b{display:block;font-size:15px}.vc span{font-size:12.5px;color:var(--mut)}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.br{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:20px;border-left:5px solid var(--c)}
+.br b{font-size:17px}.br p{margin:6px 0 0;color:var(--mut);font-size:14px}
+#enquire{background:linear-gradient(180deg,#eaf0fb,var(--bg))}
+.panel{background:#fff;border-radius:22px;box-shadow:var(--sh);overflow:hidden;max-width:860px;margin:0 auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef2f9}
+.tabs button{border:0;background:transparent;padding:18px 12px;font:inherit;font-weight:800;font-size:16px;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button small{display:block;font-weight:500;font-size:12.5px}
+.tabs button.on{background:#fff;color:var(--navy);border-bottom-color:var(--or)}
+form{padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form[hidden]{display:none}
+.f{display:flex;flex-direction:column;gap:5px}.f.w{grid-column:1/-1}
+label{font-size:12.5px;font-weight:700;color:var(--ink)}label i{color:var(--or);font-style:normal}
+input,select,textarea{font:inherit;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--navy2);box-shadow:0 0 0 4px rgba(11,58,143,.12)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sub{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sub small{color:var(--mut);font-size:12.5px;flex:1;min-width:220px}
+.done{padding:48px 28px;text-align:center}.done[hidden]{display:none}
+.done .ok{width:64px;height:64px;border-radius:50%;background:#e8f6ed;color:#15803d;display:grid;place-items:center;margin:0 auto 14px;font-size:30px;font-weight:800}
+.done h3{margin:0 0 6px;font-size:22px}.done p{color:var(--mut);margin:0 0 18px}
+footer{background:#00163f;color:#b9c4dc;padding:28px 0;font-size:13px}
+@media(max-width:640px){form{grid-template-columns:1fr}nav .links{display:none}.hero:before,.hero:after{opacity:.35}}
+</style>
+</head>
+<body>
+<div class="demo">Demonstration page for a Zoho CRM Plus proof of concept. It is not an official website of any company or brand named here, and enquiries go to a demo CRM only.</div>
+<nav><div class="wrap">
+  <a class="mark" href="#top"><i><svg viewBox="0 0 30 20"><path fill="currentColor" d="M1 15v-3l5-1 4-4h8l5 4 5 1v3z"/><circle cx="8" cy="16" r="3" fill="currentColor" stroke="#ed5505" stroke-width="1.5"/><circle cx="22" cy="16" r="3" fill="currentColor" stroke="#ed5505" stroke-width="1.5"/></svg></i>Mobility Group <small>Demo</small></a>
+  <div class="links"><a href="#who">Individuals and business</a><a href="#fleet">Vehicles</a><a href="#brands">Our brands</a></div>
+  <a class="btn p" href="#enquire">Get a quote</a>
+</div></nav>
+<header class="hero" id="top"><div class="wrap">
+  <h1>Rent a car for the weekend. <em>Lease a fleet</em> for the decade.</h1>
+  <p>One group, four brands: daily and monthly rental, long-term leasing, fleet management, trucking and used cars across the Kingdom.</p>
+  <div class="cta"><a class="btn p" href="#enquire" data-open="ind">I need a car</a><a class="btn s" href="#enquire" data-open="corp">I need a fleet for my company</a></div>
+  <div class="stats"><div><b>4</b><span>brands under one group</span></div><div><b>7</b><span>vehicle classes</span></div><div><b>24 / 7</b><span>roadside assistance</span></div></div>
+</div></header>
+
+<section id="who"><div class="wrap">
+  <div class="eyebrow">Who we serve</div><h2>Two ways to work with us</h2><p class="lead">Tell us which one you are and the right team picks up your enquiry.</p>
+  <div class="two">
+    <div class="aud" style="--c:#ed5505"><h3>Individuals</h3><p>A car when you need one, for a day, a week or a month.</p><ul><li>Daily, weekly and monthly rental</li><li>Economy to luxury, vans for family trips</li><li>Airport and city pickup</li><li>Loyalty rewards for frequent renters</li></ul><a class="btn" href="#enquire" data-open="ind">Request a rental quote</a></div>
+    <div class="aud" style="--c:#00205b"><h3>Companies and government</h3><p>Vehicles on contract, managed for you.</p><ul><li>Long-term leasing from 12 to 60 months</li><li>Managed fleet with maintenance and replacement cover</li><li>Trucking and logistics for projects</li><li>A dedicated account manager</li></ul><a class="btn" href="#enquire" data-open="corp">Request a fleet proposal</a></div>
+  </div>
+</div></section>
+
+<section id="fleet" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Vehicles</div><h2>Pick a vehicle type</h2><p class="lead">Choose a type and we will carry it into your enquiry.</p>
+  <div class="fleet" id="fleetGrid"></div>
+</div></section>
+
+<section id="brands" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Our brands</div><h2>One enquiry, the right brand</h2><p class="lead">Not sure which brand fits? Pick the closest one; our teams pass enquiries between brands when another is a better match.</p>
+  <div class="brands">
+    <div class="br" style="--c:#2456b0"><b>Budget Saudi</b><p>Car rental and corporate leasing.</p></div>
+    <div class="br" style="--c:#c2255c"><b>Payless</b><p>Value car rental for individuals and small businesses.</p></div>
+    <div class="br" style="--c:#ed5505"><b>AutoWorld</b><p>Fleet leasing, fleet management and used car sales.</p></div>
+    <div class="br" style="--c:#0e9aa7"><b>RAHAAL</b><p>Trucking and logistics.</p></div>
+  </div>
+</div></section>
+
+<section id="enquire"><div class="wrap">
+  <div style="text-align:center"><div class="eyebrow">Get a quote</div><h2>Tell us what you need</h2><p class="lead" style="margin-left:auto;margin-right:auto">It takes about a minute. Fields marked <span style="color:var(--or);font-weight:800">*</span> are required.</p></div>
+  <div class="panel">
+    <div class="tabs" role="tablist"><button id="tInd" class="on" data-tab="ind" role="tab">For myself<small>Individual rental</small></button><button id="tCorp" data-tab="corp" role="tab">For my company<small>Leasing, fleet, trucking</small></button></div>
+
+    <form id="fInd" action="https://crm.zoho.com/crm/WebToLeadForm" method="POST" accept-charset="UTF-8" target="zf">
+      <input type="hidden" name="xnQsjsdp" value="2bd78960c1260e5bda791a0036fa7b2b4d7a00179209d47c58eef77894756918"><input type="hidden" name="zc_gad" value=""><input type="hidden" name="xmIwtLD" value="7f4a0ee5170ee7ec400c40a8fc2e785d2dd0dbf02e88a98daa4b080d54f6474c18b258cb94f2732492de0af4704d20e2"><input type="hidden" name="actionType" value="TGVhZHM="><input type="hidden" name="returnURL" value="null">
+      <input type="hidden" name="LEADCF2" value="Individual"><input type="hidden" name="Lead Source" value="Online Store">
+      <input class="hp" type="text" name="aG9uZXlwb3Q" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="f"><label for="iF">First name <i>*</i></label><input id="iF" name="First Name" maxlength="40" required autocomplete="given-name"></div>
+      <div class="f"><label for="iL">Last name <i>*</i></label><input id="iL" name="Last Name" maxlength="80" required autocomplete="family-name"></div>
+      <div class="f"><label for="iE">Email <i>*</i></label><input id="iE" type="email" name="Email" maxlength="100" required autocomplete="email"></div>
+      <div class="f"><label for="iM">Mobile <i>*</i></label><input id="iM" type="tel" name="Mobile" maxlength="30" required placeholder="05X XXX XXXX" autocomplete="tel"></div>
+      <div class="f"><label for="iB">Brand <i>*</i></label><select id="iB" name="LEADCF1" required><option value="">Select a brand</option><option>Budget Saudi</option><option>Payless</option><option>AutoWorld</option></select></div>
+      <div class="f"><label for="iS">What do you need? <i>*</i></label><select id="iS" name="LEADCF3" required><option value="">Select a service</option><option>Short-term Rental</option><option>Monthly Rental</option><option>Used Car Sales</option></select></div>
+      <div class="f"><label for="iV">Vehicle type</label><select id="iV" name="LEADCF5" data-veh><option value="-None-">No preference</option><option>Economy</option><option>Sedan</option><option>SUV</option><option>Luxury</option><option>Pickup</option><option>Van / Bus</option></select></div>
+      <div class="f"><label for="iC">Pickup city</label><input id="iC" name="LEADCF4" maxlength="100" placeholder="Riyadh, Jeddah, Dammam…"></div>
+      <div class="f"><label for="iD">Start date</label><input id="iD" type="date" name="LEADCF55"></div>
+      <div class="f w"><label for="iN">Anything else we should know?</label><textarea id="iN" name="Description" maxlength="2000"></textarea></div>
+      <div class="sub"><button class="btn p" type="submit">Send my enquiry</button><small>Demo form: your details are saved as a lead in a demonstration CRM.</small></div>
+    </form>
+
+    <form id="fCorp" action="https://crm.zoho.com/crm/WebToLeadForm" method="POST" accept-charset="UTF-8" target="zf" hidden>
+      <input type="hidden" name="xnQsjsdp" value="575464a168a6f612d410536c0d871e1fc71b47eaac7598c38eb2be3252a95f04"><input type="hidden" name="zc_gad" value=""><input type="hidden" name="xmIwtLD" value="3d0e0197ddc7721bc9499209b57d07e316ad53043ea3837a6312e8e79dfd56dbbae055d227cd77ab086237b709d97c9b"><input type="hidden" name="actionType" value="TGVhZHM="><input type="hidden" name="returnURL" value="null">
+      <input type="hidden" name="LEADCF2" value="Corporate"><input type="hidden" name="Lead Source" value="Online Store">
+      <input class="hp" type="text" name="aG9uZXlwb3Q" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="f"><label for="cCo">Company name <i>*</i></label><input id="cCo" name="Company" maxlength="200" required autocomplete="organization"></div>
+      <div class="f"><label for="cCr">Commercial registration no.</label><input id="cCr" name="LEADCF9" maxlength="100"></div>
+      <div class="f"><label for="cF">First name <i>*</i></label><input id="cF" name="First Name" maxlength="40" required autocomplete="given-name"></div>
+      <div class="f"><label for="cL">Last name <i>*</i></label><input id="cL" name="Last Name" maxlength="80" required autocomplete="family-name"></div>
+      <div class="f"><label for="cT">Job title</label><input id="cT" name="Designation" maxlength="100" autocomplete="organization-title"></div>
+      <div class="f"><label for="cE">Work email <i>*</i></label><input id="cE" type="email" name="Email" maxlength="100" required autocomplete="email"></div>
+      <div class="f"><label for="cP">Phone <i>*</i></label><input id="cP" type="tel" name="Phone" maxlength="30" required autocomplete="tel"></div>
+      <div class="f"><label for="cCi">City</label><input id="cCi" name="Address - City" maxlength="100"></div>
+      <div class="f"><label for="cB">Brand <i>*</i></label><select id="cB" name="LEADCF1" required><option value="">Select a brand</option><option>Budget Saudi</option><option>AutoWorld</option><option>RAHAAL</option><option>Payless</option></select></div>
+      <div class="f"><label for="cS">Service <i>*</i></label><select id="cS" name="LEADCF3" required><option value="">Select a service</option><option>Long-term Lease</option><option>Fleet Management</option><option>Trucking &amp; Logistics</option><option>Monthly Rental</option><option>Short-term Rental</option></select></div>
+      <div class="f"><label for="cV">Vehicle type</label><select id="cV" name="LEADCF5" data-veh><option value="-None-">Mixed or not sure</option><option>Economy</option><option>Sedan</option><option>SUV</option><option>Luxury</option><option>Pickup</option><option>Van / Bus</option><option>Truck</option></select></div>
+      <div class="f"><label for="cN">Number of vehicles <i>*</i></label><input id="cN" type="number" name="LEADCF52" min="1" max="9999" required></div>
+      <div class="f"><label for="cD">Contract length (months)</label><input id="cD" type="number" name="LEADCF53" min="1" max="120" placeholder="e.g. 36"></div>
+      <div class="f w"><label for="cX">Tell us about your requirement</label><textarea id="cX" name="Description" maxlength="2000" placeholder="Locations, start date, special equipment…"></textarea></div>
+      <div class="sub"><button class="btn p" type="submit">Request a proposal</button><small>Demo form: your details are saved as a lead in a demonstration CRM.</small></div>
+    </form>
+
+    <div class="done" id="done" hidden><div class="ok">✓</div><h3>Thank you, we have your enquiry</h3><p id="doneMsg"></p><button class="btn p" id="again" type="button">Send another enquiry</button></div>
+  </div>
+</div></section>
+<iframe name="zf" id="zf" title="Form submission" style="display:none"></iframe>
+<footer><div class="wrap">Demonstration page built for a Zoho CRM Plus proof of concept. Not an official website. Brand names are shown only as options that route the enquiry inside the demo CRM.</div></footer>
+<script>
+const P={"Economy":["M3 15V12l3-1 3-4h8l4 4 4 1v3z","City runabouts"],"Sedan":["M1 15v-3l5-1 4-4h8l5 4 5 1v3z","Comfort for business"],"SUV":["M2 15V8q0-2 2-2h14l5 5 5 1v3z","Space and ground clearance"],"Luxury":["M1 15v-3l5-1 4-4h8l5 4 5 1v3zM25 1l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z","Executive travel"],"Pickup":["M1 15v-4h11V6h7l4 5 5 1v3z","Site and field work"],"Van / Bus":["M2 15V6q0-1 1-1h18l6 6v4z","Groups and deliveries"],"Truck":["M1 15V4h16v11zM18 15V8h6l4 4v3z","Haulage and logistics"]};
+const $=s=>document.querySelector(s);
+$("#fleetGrid").innerHTML=Object.keys(P).map(k=>`<button class="vc" type="button" data-pick="${k}"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="currentColor" d="${P[k][0]}"/><circle cx="8" cy="16" r="3" fill="currentColor" stroke="#fff" stroke-width="1.5"/><circle cx="22" cy="16" r="3" fill="currentColor" stroke="#fff" stroke-width="1.5"/></svg><b>${k}</b><span>${P[k][1]}</span></button>`).join("");
+let sent=null;
+function show(t){$("#fInd").hidden=t!=="ind";$("#fCorp").hidden=t!=="corp";$("#done").hidden=true;$("#tInd").classList.toggle("on",t==="ind");$("#tCorp").classList.toggle("on",t==="corp")}
+function setVeh(form,v){const s=form.querySelector("[data-veh]");if([...s.options].some(o=>o.value===v||o.text===v))s.value=v}
+document.addEventListener("click",e=>{let el;
+ if(el=e.target.closest("[data-tab]"))return show(el.dataset.tab);
+ if(el=e.target.closest("[data-open]"))return show(el.dataset.open);
+ if(el=e.target.closest("[data-pick]")){const v=el.dataset.pick,t=v==="Truck"?"corp":($("#fCorp").hidden?"ind":"corp");show(t);setVeh(t==="ind"?$("#fInd"):$("#fCorp"),v);$("#enquire").scrollIntoView();return}
+ if(e.target.id==="again"){show(sent||"ind")}});
+["fInd","fCorp"].forEach(id=>{$("#"+id).addEventListener("submit",e=>{const f=e.target;
+ if(f.querySelector("[name=aG9uZXlwb3Q]").value){e.preventDefault();return}
+ const mob=f.querySelector("[type=tel]");if(mob&&mob.value.replace(/\D/g,"").length<9){e.preventDefault();mob.setCustomValidity("Please enter a valid phone number");mob.reportValidity();mob.addEventListener("input",()=>mob.setCustomValidity(""),{once:true});return}
+ sent=id==="fInd"?"ind":"corp";const name=f.querySelector("[name='First Name']").value;
+ setTimeout(()=>{f.reset();f.hidden=true;$("#doneMsg").textContent=(sent==="ind"?`${name}, a rental advisor will contact you shortly.`:`${name}, an account manager will contact you within one business day.`);$("#done").hidden=false;$("#done").scrollIntoView({block:"center"})},400)})});
+</script>
+<style>
+#cbBtn{position:fixed;right:22px;bottom:22px;z-index:30;border:0;border-radius:99px;background:var(--or);color:#fff;font:inherit;font-weight:800;padding:14px 20px 14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 10px 28px rgba(237,85,5,.4)}
+#cbBtn svg{width:22px;height:22px}#cbBtn:hover{background:#d44b03}
+#cb{position:fixed;right:22px;bottom:22px;z-index:31;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 40px));background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,22,63,.35);display:flex;flex-direction:column;overflow:hidden}
+#cb[hidden]{display:none}
+#cb header{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:4px solid var(--or)}
+#cb header b{display:block;font-size:15px}#cb header span{font-size:12px;color:#c7d3ee}
+#cb header div{flex:1}
+#cb header button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:8px;width:30px;height:30px;font-size:15px;cursor:pointer}
+#cbLog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f6f8fc}
+.cm{max-width:84%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-line}
+.cm.b{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.cm.u{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+#cbOpt{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px;background:#f6f8fc}
+#cbOpt button{border:1.5px solid var(--navy2);background:#fff;color:var(--navy);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#cbOpt button:hover{background:var(--navy);color:#fff}
+#cbIn{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#cbIn input{flex:1;border-radius:99px;padding:10px 14px}
+#cbIn button{border:0;border-radius:99px;background:var(--or);color:#fff;font:inherit;font-weight:800;padding:0 16px;cursor:pointer}
+#cbIn input:disabled{background:#f1f3f8}#cbIn button:disabled{opacity:.4;cursor:default}
+#cbNote{font-size:11px;color:var(--mut);text-align:center;padding:0 10px 8px}
+</style>
+<button id="cbBtn" type="button" aria-controls="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>Chat with us</button>
+<div id="cb" role="dialog" aria-label="Enquiry assistant" hidden>
+  <header><div><b>Enquiry assistant</b><span>Guided demo chat · answers go to the demo CRM</span></div><button id="cbX" type="button" aria-label="Close chat">✕</button></header>
+  <div id="cbLog" aria-live="polite"></div><div id="cbOpt"></div>
+  <form id="cbIn" autocomplete="off"><input id="cbTxt" aria-label="Your answer" placeholder="Choose an option above" disabled><button id="cbSend" disabled>Send</button></form>
+  <div id="cbNote">This is a scripted assistant, not a person.</div>
+</div>
+<script>
+(function(){
+const q=s=>document.querySelector(s),log=q("#cbLog"),opt=q("#cbOpt"),txt=q("#cbTxt"),send=q("#cbSend");let A={},step=null,started=false;
+const VEHI=["Economy","Sedan","SUV","Luxury","Pickup","Van / Bus"],VEHC=VEHI.concat("Truck");
+const say=(t,c)=>{const d=document.createElement("div");d.className="cm "+(c||"b");d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight};
+const F={
+ seg:{ask:"Hello, I can take your enquiry in about a minute.\nIs this for you or for your company?",opts:["For myself","For my company"],set:v=>A.seg=v==="For my company"?"Corporate":"Individual",next:()=>A.seg==="Corporate"?"company":"brand"},
+ company:{ask:"What is your company's name?",text:"Company name",ok:v=>v.length>1||"Please enter the company name.",set:v=>A.company=v,next:()=>"brand"},
+ brand:{ask:"Which brand are you interested in?",opts:()=>A.seg==="Corporate"?["Budget Saudi","AutoWorld","RAHAAL","Payless"]:["Budget Saudi","Payless","AutoWorld"],set:v=>A.brand=v,next:()=>"svc"},
+ svc:{ask:"What do you need?",opts:()=>A.seg==="Corporate"?["Long-term Lease","Fleet Management","Trucking & Logistics","Monthly Rental","Short-term Rental"]:["Short-term Rental","Monthly Rental","Used Car Sales"],set:v=>A.svc=v,next:()=>"veh"},
+ veh:{ask:"Which vehicle type?",opts:()=>(A.seg==="Corporate"?VEHC:VEHI).concat("No preference"),set:v=>A.veh=v==="No preference"?"-None-":v,next:()=>A.seg==="Corporate"?"count":"city"},
+ count:{ask:"How many vehicles do you need?",text:"Number of vehicles",ok:v=>(/^\d{1,4}$/.test(v)&&+v>0)||"Please enter a number, for example 25.",set:v=>A.count=v,next:()=>"name"},
+ city:{ask:"Which city will you pick up from?",text:"City",opts:["Skip"],ok:()=>true,set:v=>A.city=v==="Skip"?"":v,next:()=>"name"},
+ name:{ask:"Thanks. What is your full name?",text:"Full name",ok:v=>v.trim().split(/\s+/).length>1||"Please enter your first and last name.",set:v=>{const p=v.trim().split(/\s+/);A.last=p.pop();A.first=p.join(" ")},next:()=>"email"},
+ email:{ask:"What email address should we reply to?",text:"name@example.com",ok:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||"That email does not look right. Please check it.",set:v=>A.email=v,next:()=>"phone"},
+ phone:{ask:"And a phone number we can call?",text:"05X XXX XXXX",ok:v=>v.replace(/\D/g,"").length>=9||"Please enter a valid phone number.",set:v=>A.phone=v,next:()=>"confirm"},
+ confirm:{ask:()=>"Here is what I have:\n"+[A.seg==="Corporate"?"Company: "+A.company:"Individual rental","Brand: "+A.brand,"Service: "+A.svc,"Vehicle: "+(A.veh==="-None-"?"No preference":A.veh),A.count?"Vehicles: "+A.count:(A.city?"City: "+A.city:""),"Name: "+[A.first,A.last].filter(Boolean).join(" "),"Email: "+A.email,"Phone: "+A.phone].filter(Boolean).join("\n")+"\n\nShall I send it?",opts:["Send my enquiry","Start over"],set:v=>A.go=v==="Send my enquiry",next:()=>A.go?"done":"seg"}
+};
+function go(k){if(k==="done")return push();if(k==="seg")A={};step=k;const s=F[k];say(typeof s.ask==="function"?s.ask():s.ask);
+ const o=typeof s.opts==="function"?s.opts():(s.opts||[]);opt.innerHTML="";o.forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=v;b.dataset.v=v;opt.appendChild(b)});
+ txt.disabled=send.disabled=!s.text;txt.placeholder=s.text||"Choose an option above";txt.value="";if(s.text)txt.focus();log.scrollTop=log.scrollHeight}
+function answer(v){const s=F[step];v=String(v).trim();if(!v)return;say(v,"u");if(s.ok&&!(s.opts&&(typeof s.opts==="function"?s.opts():s.opts).includes(v))){const r=s.ok(v);if(r!==true){say(r);return}}s.set(v);go(s.next())}
+function push(){const src=q(A.seg==="Corporate"?"#fCorp":"#fInd"),f=document.createElement("form");f.action=src.action;f.method="POST";f.target="zf";f.acceptCharset="UTF-8";f.style.display="none";
+ const add=(n,v)=>{const i=document.createElement("input");i.type="hidden";i.name=n;i.value=v==null?"":v;f.appendChild(i)};
+ ["xnQsjsdp","zc_gad","xmIwtLD","actionType","returnURL"].forEach(n=>add(n,src.querySelector(`[name="${n}"]`).value));
+ add("LEADCF2",A.seg);add("Lead Source","Chat");add("aG9uZXlwb3Q","");add("First Name",A.first);add("Last Name",A.last);add("Email",A.email);add("LEADCF1",A.brand);add("LEADCF3",A.svc);add("LEADCF5",A.veh);
+ add("Description","Captured by the website chat assistant.");
+ if(A.seg==="Corporate"){add("Company",A.company);add("Phone",A.phone);add("LEADCF52",A.count)}else{add("Mobile",A.phone);add("LEADCF4",A.city)}
+ document.body.appendChild(f);window.__chatPost=Object.fromEntries(new FormData(f));f.submit();setTimeout(()=>f.remove(),1500);
+ opt.innerHTML="";txt.disabled=send.disabled=true;txt.placeholder="Enquiry sent";step=null;
+ say(`Thank you${A.first?", "+A.first:""}. Your enquiry is with the ${A.brand} team and ${A.seg==="Corporate"?"an account manager will contact you within one business day.":"a rental advisor will contact you shortly."}`);
+ const b=document.createElement("button");b.type="button";b.textContent="New enquiry";b.dataset.v="__new";opt.appendChild(b)}
+q("#cbBtn").addEventListener("click",()=>{q("#cb").hidden=false;q("#cbBtn").hidden=true;if(!started){started=true;go("seg")}});
+q("#cbX").addEventListener("click",()=>{q("#cb").hidden=true;q("#cbBtn").hidden=false});
+opt.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v==="__new")return go("seg");answer(b.dataset.v)});
+q("#cbIn").addEventListener("submit",e=>{e.preventDefault();if(step&&!txt.disabled)answer(txt.value)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!q("#cb").hidden)q("#cbX").click()});
+})();
+</script>
+</body>
+</html>
